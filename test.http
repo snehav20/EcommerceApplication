@@ -1,0 +1,7 @@
+POST http://localhost:4004/odata/v4/my/wish
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name" : "sneha"
+}

@@ -1,0 +1,231 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "customer",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.5",
+      "toolsId": "1808c917-1406-4495-9e6e-437dd6901873"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/my/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "customer.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "CustomerList",
+          "target": "CustomerList"
+        },
+        {
+          "pattern": "Customer({key}):?query:",
+          "name": "CustomerObjectPage",
+          "target": "CustomerObjectPage"
+        },
+        {
+          "pattern": "Customer({key})/CustomertoOrders({key2}):?query:",
+          "name": "OrdersObjectPage",
+          "target": "OrdersObjectPage"
+        }
+      ],
+      "targets": {
+        "CustomerList": {
+          "type": "Component",
+          "id": "CustomerList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Customer",
+              "variantManagement": "Page",
+              "navigation": {
+                "Customer": {
+                  "detail": {
+                    "route": "CustomerObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "Total": {
+                      "press": "customer.ext.controller.TotalS.action",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Sum"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CustomerObjectPage": {
+          "type": "Component",
+          "id": "CustomerObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Customer",
+              "navigation": {
+                "CustomertoOrders": {
+                  "detail": {
+                    "route": "OrdersObjectPage"
+                  }
+                }
+              },
+              "additionalSemanticObjects": {},
+              "content": {
+                "header": {
+                  "actions": {
+                    "B": {
+                      "press": "customer.ext.controller.B.changeText2",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "B",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "EditAction"
+                      }
+                    },
+                    "Button": {
+                      "press": "customer.ext.controller.Custom.showPop",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "ButtonA",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "B"
+                      }
+                    },
+                    "Total": {
+                      "press": "customer.ext.controller.Total.Calculate",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "TotalAmount",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "Button"
+                      }
+                    },
+                    "ButtonB": {
+                      "press": "customer.ext.controller.Custom.showPop",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "ButtonB",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Button"
+                      }
+                    },
+                    "ButtonC": {
+                      "press": "customer.ext.controller.Custom.showPop",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "ButtonC",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "ButtonB"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "OrdersObjectPage": {
+          "type": "Component",
+          "id": "OrdersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Customer/CustomertoOrders",
+              "navigation": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
